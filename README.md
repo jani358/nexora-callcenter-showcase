@@ -9,6 +9,21 @@
 [![Database](https://img.shields.io/badge/Database-PostgreSQL%2016%20(JSONB%20+%20GIN)-336791.svg)](#1-data-model-the-configurable-dynamic-field-engine)
 [![Cache](https://img.shields.io/badge/Cache-Redis%207%20(Fail--Open)-DC382D.svg)](#2-resilience-the-single-system-of-record-principle)
 
+## See it in action
+
+Shipped as **CallDocz** and used in production by a call-centre client. Everything below runs on demo data (a made-up "Acme" tenant), not client data.
+
+![An agent logs a billing call, then a supervisor searches for it](screenshots/demo.gif)
+
+*An agent picks the client company and category, fills the call, saves it once, then a supervisor finds it in search and checks the reports.*
+
+| | |
+|---|---|
+| ![Agent console](screenshots/02-agent-console.png)<br>**Agent console:** company, category and the fields that category needs, with the client's FAQs on the right | ![Call saved](screenshots/03-call-saved.png)<br>**Saved once:** the save carries an idempotency key, so a double click can't create two calls |
+| ![Supervisor floor](screenshots/04-supervisor-dashboard.png)<br>**Today's floor:** calls, median handling time, calls by category and by agent | ![Reports](screenshots/06-reports.png)<br>**Reports:** any date range, busiest day, daily volume, CSV export |
+| ![Search](screenshots/05-search.png)<br>**Search:** full-text search across summaries and notes, with filters | ![Categories](screenshots/08-admin-categories.png)<br>**Categories as data:** admins add fields without a code change or deploy |
+
+
 ---
 
 ## 1. Executive Summary & The Problem Space
